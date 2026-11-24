@@ -313,3 +313,40 @@ lecture’s mathematics; the lab brief has the steps
 
 1-11 m110
 12-... other room
+
+## QUIZ
+1. What is the fundamental concept of virtualisation?
+* Creating a software-based, isolated computer system that runs on a physical machine.
+
+2.Which of the following are primary benefits of using virtualisation over individual physical computers?
+* a crach or compromise in one workload stays away from the others
+* tenants who never meet each other can share one machine safely.
+* uknown code can be run and thrown away without risking the host.
+
+3. Which virtualisation method is characterised by the guest operating system being modified or having special drivers to communicate directly with the hypervisor for better performance?
+* Paravirtualisation
+
+4. Regarding OS-Level Virtualisation (Containerisation), which of the following statements are true? (Select all that apply)
+* containers are fundamentally less isolated then traditional virtual machines due to a shared kernel.
+* an image carries the application and its dependencies, so it runs the same on a laptop and on a server
+* containers offer extremely lightweight and fast startup
+
+5. What is "VM/Container Escape" in the context of virtualisation security?
+* An attacker leaving a gues VM or container to control the host.
+
+6. When comparing the inherent isolation mechanisms, which of the following typically offers the least level of isolation among the common virtualisation methods discussed?
+* OS-Level Virtualisation (containerisation)
+
+7. For OS-based virtualisation (containers), what is the primary purpose of "orchestration"?
+* To automate deploying, scaling and networking containers across hosts.
+
+8. In a multi-tenant cloud environment, what is the primary concern with side-channel attacks in virtualisation?
+* a malicious VM inferring a neighbour's data from shared caches and timing.
+
+9. What is the main security risk associated with using untrusted or vulnerable container images from public repositories?
+* They may carry malware, unpatched flaws or bad configuration onto the host.
+
+10. Which of the following are crucial mitigation strategies for enhancing virtualisation security? (Select all that apply)
+* Regularly patching hypervisors, hosts, and guests.
+* Implementing strong access control for management interfaces
+* Segmenting management networks from guest networks.
