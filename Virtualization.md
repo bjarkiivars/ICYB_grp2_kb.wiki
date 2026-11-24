@@ -356,12 +356,13 @@ db90920a8cb5bc88
 
 ## From AI - Launching QEMU
 qemu-system-x86_64 \
+  -machine q35 \
   -m 2048 \
   -smp 2 \
-  -nographic \
-  -drive file=lab2-db90920a8cb5bc88.qcow2,format=qcow2 \
+  -drive file=lab2-db90920a8cb5bc88.qcow2,format=qcow2,if=virtio \
   -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22
 
+**Important**: Use the if=virtio flag
 * -m 2048: Allocates 2 GB of RAM (increase to 4096 if needed).
 * -smp 2: Gives the VM 2 virtual CPU cores so x86_64 emulation feels snappier.
 * -drive file=...,format=qcow2: Attaches your disk image directly. (Add ,snapshot=on if you want to test changes without saving them to the file.)
@@ -375,4 +376,12 @@ If you run into a kernel panic, blank console in -nographic mode, or disk interf
 **File from UTM was stored**
 ~/Library/Containers/com.utmapp.UTM/Data/Documents/
 This is separate from the original .qcow2
+
+
+Potentially be able to ssh into the file:
+ssh -p 2222 <username>@localhost
+
+**Power off**
+1. press: Ctrl + Alt + 2
+2. type: system_powerdown
 
