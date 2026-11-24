@@ -353,3 +353,21 @@ lecture’s mathematics; the lab brief has the steps
 
 ### SEED:
 db90920a8cb5bc88
+
+## From AI - Launching QEMU
+qemu-system-x86_64 \
+  -m 2048 \
+  -smp 2 \
+  -nographic \
+  -drive file=lab2-db90920a8cb5bc88.qcow2,format=qcow2 \
+  -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22
+
+* -m 2048: Allocates 2 GB of RAM (increase to 4096 if needed).
+* -smp 2: Gives the VM 2 virtual CPU cores so x86_64 emulation feels snappier.
+* -drive file=...,format=qcow2: Attaches your disk image directly. (Add ,snapshot=on if you want to test changes without saving them to the file.)
+* -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22: Connects the VM to the internet and forwards port 2222 on your Mac to SSH port 22 inside the VM—meaning you can open another Mac terminal tab and run ssh -p 2222 user@localhost or transfer files with scp -P 2222.
+
+
+**Helpful Tip Before Running**
+Make sure the VM is powered off in UTM if you ever point QEMU at the same file copy—running two hypervisors on the exact same .qcow2 file simultaneously will corrupt the filesystem.
+If you run into a kernel panic, blank console in -nographic mode, or disk interface issue, share the error output and I can adjust the storage controller (virtio vs ide) or serial flags for your specific lab image.
