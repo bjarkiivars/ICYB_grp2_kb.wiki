@@ -205,3 +205,166 @@ Give a small break down:
 * Operation Olympic Games (2009)
 * Ukrainian Power Grid Hack (2015)
 * WannaCry Ransomware Attack (2017)
+
+***
+
+# Week 1 - TBD
+## What is Virtualization
+”Virtualization is a series of technologies that allows
+dividing of physical computing resources into a series
+of virtual machines, operating systems, processes or
+containers.”
+https://en.wikipedia.org/wiki/Virtualization
+
+**Key Idea**: Abstracting physical resources, allowing
+them to be shared or replicated in software.
+
+**Analogy**: Large apartment building (physical
+server) with many individual apartments (virtual
+machines), each with its own utilities and
+inhabitants, but sharing the same underlying
+structure.
+
+### Why virtualize?
+Isolation: Keeps threats and crashes contained.
+Sandboxing: Safely test unknown code/files.
+Multi-tenancy: Separates strangers on shared
+hardware.
+Resource Utilization, Cost Savings, Flexibility & Agility
+
+## Terminology
+
+### Who's who in the Virtual World?
+**Host Machine/OS**:
+The physical machine the hypervisor runs on.
+Any operating system installed directly on it.
+
+**Guest Machine/OS (Virtual Machine, VM)**:
+An isolated computer system running on the host.
+Has its own virtual CPU, RAM, disk, network and OS.
+
+**Hypervisor (Virtual Machine Monitor, VMM):**
+The software layer that creates, runs, and manages
+virtual machines.
+Acts as a mediator between the virtual machines
+and the physical hardware.
+
+**Orchestration (Orchestrator):**
+Automates deploying, scaling and networking
+containers.
+Does it across many hosts, e.g. Kubernetes
+
+### Types of hypervisors
+**Type 1 Hypervisor (Bare-Metal Hypervisor):**
+Runs directly on the host hardware, without an
+underlying operating system.
+Examples: VMware ESXi, Microsoft Hyper-V, Citrix XenServer, (KVM)
+
+**Type 2 Hypervisor (Hosted Hypervisor):**
+Runs as an application on top of a conventional host
+operating system.
+Examples: Oracle VirtualBox, VMware Workstation, (KVM)
+
+## Virtualization Methods
+**Full Virtualization:** 
+Hypervisor fully simulates hardware, guest OS runs unmodified.
+
+**Hardware-Assisted Virtualization: **
+Leverages special CPU instructions (Intel VT-x, AMD-V) to
+accelerate virtualization.
+
+**Paravirtualization: **
+Guest OS is modified/aware it is virtualized, communicates directly with hypervisor.
+
+**OS-Level Virtualization (Containerization):**
+Shares the host OS kernel but isolates applications in ”containers.”
+
+**Emulation:** 
+Simulates an entire hardware platform, often for different CPU architectures.
+
+### Full Virtualization
+**How it Works:** 
+Hypervisor simulates all hardware components for the guest OS. The guest OS runs unmodified, believing it has direct access to physical hardware.
+
+**Hardware-Assisted Virtualization (e.g., Intel VT-x, AMD-V):** 
+Modern CPUs include features that offload much of the virtualization burden from the hypervisor, significantly improving performance.
+
+**Cons:**
+Higher overhead without hardware assistance Resource-intensive (CPU, RAM) compared to lighter methods
+
+### Para virtualization / Hybrid Virtualization
+**How it Works:** 
+The guest operating system is modified (or uses special drivers) to be ”aware” it’s running in a virtualized environment. It makes special ”hypercalls” to the hypervisor instead of directly issuing hardware instructions.
+
+**Key Idea:** 
+Guest OS and hypervisor cooperate to achieve better performance.
+
+**Cons: **
+Requires modification or special drivers for the guest OS kernel, reducing compatibility. 
+Superseded by hardware-assisted full virtualization
+
+### OS-Level Virtualization (Containers)
+**How it Works:** 
+Shared Kernel, Isolated User Space
+
+**Key Idea:** 
+Focus on isolating applications and their dependencies, not entire operating systems.
+
+**Why it is used:** 
+Starts in milliseconds, images can be moved between machines.
+
+**Examples:** 
+Docker, Podman, LXC, Apple Container, WSL Containers
+
+**Cons:**
+Less isolation than VMs: Shared kernel is a single point of failure/vulnerability.
+All containers must run on the same host OS kernel (e.g., Linux containers on Linux only).
+
+### Emulation
+**How it Works:** 
+Completely simulates the hardware and instruction set of a different system. The guest code is translated on the fly to run on the host’s
+native architecture.
+
+**Key Idea:** 
+Allows software designed for one type of hardware to run on entirely different hardware.
+
+**Cons:**
+Very high performance overhead due to constant instruction translation.
+
+## Security Issues
+### Virtualization: A new layer of risk
+Virtualization abstracts physical hardware, but introduces new attack vectors.
+Multiple workloads (VMs/containers) share a single physical host.
+A security breach can have a wider impact than on isolated physical machines.
+Understanding these risks is crucial for secure infrastructure.
+
+### Security Challenges inside a guest
+VM/Container Escape: out of the guest, onto the host.
+
+**CVE-2024-21626 (runc): **
+a leaked descriptor exposed the host filesystem.
+
+**Hypervisor Vulnerabilities: **
+one flaw in the shared layer affects every guest.
+
+**XSA-523: **
+a guest could read and write other domains’ memory, Dom0 included.
+
+**Resource Exhaustion:** 
+One guest consuming all resources, that should be shared.
+
+**XSA-509: **
+guest can cause a memory leak in the hypervisor, possibly leading to DoS of the entire host.
+
+### Virtualization security challenges: Outside a Guest
+Management Plane: the console already is the
+host.
+CVE-2023-34048: vCenter out-of-bounds write, network-reachable, CISA-listed.
+CVE-2024-37085: ESXi trusted an AD group, so AD
+access became host access.
+Insecure Images and Templates: compromised
+on deployment, by what the base carried.
+CVE-2024-3094: the xz backdoor rode in on the
+upstream tarball; nothing to scan for.
+
+## Running a Guest
