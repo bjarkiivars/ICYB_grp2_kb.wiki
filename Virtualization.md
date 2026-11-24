@@ -371,3 +371,8 @@ qemu-system-x86_64 \
 **Helpful Tip Before Running**
 Make sure the VM is powered off in UTM if you ever point QEMU at the same file copy—running two hypervisors on the exact same .qcow2 file simultaneously will corrupt the filesystem.
 If you run into a kernel panic, blank console in -nographic mode, or disk interface issue, share the error output and I can adjust the storage controller (virtio vs ide) or serial flags for your specific lab image.
+
+**File from UTM was stored**
+~/Library/Containers/com.utmapp.UTM/Data/Documents/
+This is separate from the original .qcow2
+
