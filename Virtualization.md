@@ -350,3 +350,6 @@ lecture’s mathematics; the lab brief has the steps
 * Regularly patching hypervisors, hosts, and guests.
 * Implementing strong access control for management interfaces
 * Segmenting management networks from guest networks.
+
+### SEED:
+db90920a8cb5bc88
