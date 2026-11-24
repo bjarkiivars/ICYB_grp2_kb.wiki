@@ -351,9 +351,6 @@ lecture’s mathematics; the lab brief has the steps
 * Implementing strong access control for management interfaces
 * Segmenting management networks from guest networks.
 
-### SEED:
-db90920a8cb5bc88
-
 ## From AI - Launching QEMU
 qemu-system-x86_64 \
   -cpu max \
