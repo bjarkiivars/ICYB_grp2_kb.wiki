@@ -356,9 +356,10 @@ db90920a8cb5bc88
 
 ## From AI - Launching QEMU
 qemu-system-x86_64 \
-  -machine q35 \
+  -cpu max \
   -m 2048 \
   -smp 2 \
+  -vga virtio \
   -drive file=lab2-db90920a8cb5bc88.qcow2,format=qcow2,if=virtio \
   -nic user,model=virtio-net-pci,hostfwd=tcp::2222-:22
 
