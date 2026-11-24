@@ -318,7 +318,7 @@ lecture’s mathematics; the lab brief has the steps
 1. What is the fundamental concept of virtualisation?
 * Creating a software-based, isolated computer system that runs on a physical machine.
 
-2.Which of the following are primary benefits of using virtualisation over individual physical computers?
+2. Which of the following are primary benefits of using virtualisation over individual physical computers?
 * a crach or compromise in one workload stays away from the others
 * tenants who never meet each other can share one machine safely.
 * uknown code can be run and thrown away without risking the host.
