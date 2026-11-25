@@ -44,6 +44,7 @@ _little changed since the 1970s._
 * * but they are not running on a shell, like zsh and Bash
 
 ## Useful commands
+## Navigation & File Manipulation
 <img width="541" height="371" alt="image" src="https://github.com/user-attachments/assets/fc7560f2-d200-4245-883e-477115aa92ff" />
 
 **Notes**:
@@ -60,7 +61,7 @@ _little changed since the 1970s._
 * * More powerful than google, **because** not all systems are the same and commands may differ
 * * man pages always show commands for _your system_!
 
-
+## Navigation & File Manipulation
 <img width="541" height="371" alt="image" src="https://github.com/user-attachments/assets/5ba5af7c-9086-4d6c-8941-13497934faa7" />
 
 **Notes**:
@@ -73,19 +74,21 @@ _little changed since the 1970s._
 * find : . -name "X" -> means find a file with name "X" 
 * * you can ask for like: give me all the files that have been modified in the last few minutes
 
+## find: Walking the Tree
 <img width="537" height="370" alt="image" src="https://github.com/user-attachments/assets/2aa4561d-85ee-4670-8ea1-a141cb52b4be" />
 
 **Notes**:
-* the star symbol '*' is a wildcard, and doing '*.tmp' with find, you find all files ending with tmp.
+* the star symbol "*" is a wildcard, and doing "*.tmp" with find, you find all files ending with tmp.
 * -type f : can filter by file types, like f for file
 * -type d : give me directories not files
-* find . : the '.' (dot) tells the command what level to start finding, dot means we start at the current directory.
+* "find ." : the '.' (dot) tells the command what level to start finding, dot means we start at the current directory.
 * Why does '*.log' in quotes matter?
 * * The shell itself before running the command actually replaces the files in the search essentially, you will end up finding fewer files than you would hope, so you might not even be aware that you are getting the incorrect results 
 * ls -l : gives the long list, not just the names
 * Find allows you to act on results, not just get a list
 * * e.g. -exec rm {} \; -> Removes the files found by find, always try without exec first to see what you are actually executing on.
 
+## Pipes - The Glue of the Command Line
 <img width="533" height="353" alt="image" src="https://github.com/user-attachments/assets/156a926e-e83e-4951-b7b2-aee470fd40ad" />
 
 **Notes**:
@@ -93,6 +96,7 @@ _little changed since the 1970s._
 * **Advantage**: Both commands run at the same time
 * * Both command1 and command2 run in parallel
 
+## Redicrection: <, >, >>, 2>, tee
 <img width="530" height="366" alt="image" src="https://github.com/user-attachments/assets/aa62774f-8988-4b58-95e5-51bfcdf3bedd" />
 
 **Notes**:
@@ -107,19 +111,15 @@ _little changed since the 1970s._
 * * not an actual file on the harddrive, but it's not actually there
 * * writing to this makes things vanish
 
+## A pipeline Example
 <img width="536" height="368" alt="image" src="https://github.com/user-attachments/assets/a4d3d906-62e7-4deb-a28a-9ec58e211c9b" />
 
 **Notes**:
 * cmd | tee log.txt : takes input from previous command and produces the same thing for standard out, expands it further and also writes it to a file
-
-
-<img width="539" height="365" alt="image" src="https://github.com/user-attachments/assets/a6c36292-f806-4888-80c6-44f9dcd1e5cd" />
-
-**Notes**
 * Although pipes run synchronously, with tail this isn't true, because it needs to have a result to take last 3
 
-
-<img width="525" height="362" alt="image" src="https://github.com/user-attachments/assets/978daadb-d09f-4960-bcb7-eebf7e6f0872" />
+## Text Process: tr and sed
+<img width="539" height="365" alt="image" src="https://github.com/user-attachments/assets/a6c36292-f806-4888-80c6-44f9dcd1e5cd" />
 
 **Notes**:
 * tr 'a-z' 'A-Z' allows us to replace lowercase chars with uppercase
@@ -128,14 +128,16 @@ _little changed since the 1970s._
 * * comes with its own programming language, long man page
 * * can use regex here
 
-<img width="533" height="365" alt="image" src="https://github.com/user-attachments/assets/eb22bb2c-e478-434c-980e-affe47e92675" />
+## Text processing: cut and awk
+<img width="525" height="362" alt="image" src="https://github.com/user-attachments/assets/978daadb-d09f-4960-bcb7-eebf7e6f0872" />
 
 **Notes**:
 * awk: comes with it's own programming language
 * * awk '{print $2}' prints column 2
 * * awk '{print $N}' prints the nth column
 
-<img width="542" height="370" alt="image" src="https://github.com/user-attachments/assets/641c23b2-61af-42da-9275-edb5cd18a091" />
+## Text processing: sort, uniq, comm
+<img width="533" height="365" alt="image" src="https://github.com/user-attachments/assets/eb22bb2c-e478-434c-980e-affe47e92675" />
 
 **Notes**:
 * uniq : good for filtering output to only uniques (drops duplicates)
@@ -143,20 +145,23 @@ _little changed since the 1970s._
 * * that's why it's most of the time paired with sort
 * * comm: finds the different between two sorted files
 
-<img width="533" height="365" alt="image" src="https://github.com/user-attachments/assets/09e78d25-9199-42a0-8223-7f57f8a415bc" />
+## Globs vs. Regex
+<img width="542" height="370" alt="image" src="https://github.com/user-attachments/assets/641c23b2-61af-42da-9275-edb5cd18a091" />
 
 **Notes**
 * Globs: star patterns, like *.jpg (file glob pattern)
 * * command glob '?' : matches
 
-<img width="540" height="367" alt="image" src="https://github.com/user-attachments/assets/e5dfa312-c4fc-46e7-b3e9-f7825c8b8848" />
+## Quoting: What the Shell Does First
+<img width="533" height="365" alt="image" src="https://github.com/user-attachments/assets/09e78d25-9199-42a0-8223-7f57f8a415bc" />
 
 **Notes**:
 * Be careful with spaces!
 * * f="my file"; rm $f : makes it so we delete both my AND file!
 * to give output to a construct, like look for certain files THEN delete, we can use the $(..): rm $(ls *.tmp) : list files ending in .tmp and then remove them.
 
-<img width="539" height="368" alt="image" src="https://github.com/user-attachments/assets/01043fd4-073c-46a2-ad1c-3ea08483eca8" />
+## Regular Expression (RE) Syntax
+<img width="540" height="367" alt="image" src="https://github.com/user-attachments/assets/e5dfa312-c4fc-46e7-b3e9-f7825c8b8848" />
 
 **Notes**:
 * (x | y) is not a pipe in regex, but it's an OR operand
@@ -167,11 +172,16 @@ _little changed since the 1970s._
 * from one or more x and down.. these are not in the "basci" regex, but in the extended
 * to use extended regular expressions use the -E flag
 
-<img width="542" height="368" alt="image" src="https://github.com/user-attachments/assets/586f6e61-0863-4f1b-9fbe-86fab0012cd1" />
+## Quoting: What the Shell Does first
+<img width="539" height="368" alt="image" src="https://github.com/user-attachments/assets/01043fd4-073c-46a2-ad1c-3ea08483eca8" />
 
 **Notes**:
 * again, pattern here for grep **needs** to be quoted, otherwise the expression is extended first
 
+## Regular Expression (RE) Syntax
+<img width="542" height="368" alt="image" src="https://github.com/user-attachments/assets/586f6e61-0863-4f1b-9fbe-86fab0012cd1" />
+
+#jq: Querying JSON
 <img width="538" height="367" alt="image" src="https://github.com/user-attachments/assets/9eee2598-c7e6-46fc-a050-ae05c03b64dd" />
 
 **Notes**:
