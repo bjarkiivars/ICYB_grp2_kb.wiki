@@ -1,4 +1,4 @@
-# Week 1 - What is cybersecurity
+# What is cybersecurity
 Goal: not to learn how to become a hacker, but a computer professional / programmer, learn how to defend against cyberflaws / hacks and learn from common mistakes.
 What is Cyber Security
 
