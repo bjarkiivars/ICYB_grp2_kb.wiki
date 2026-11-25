@@ -450,3 +450,36 @@ How do you fix it?
 ### Lab 3
 Find your way through a randomly generated file
 tree using command line tools and scripts
+
+`cat start_here.txt`
+Welcome. This forest hides 15 flags along THREE separate trails (5 flags each), and each trail is a DIFFERENT kind of challenge:
+  Trail 1 - text & file manipulation
+  Trail 2 - JSON / jq
+  Trail 3 - log analysis
+
+Each trail begins in one of these files (locate each with  find . -name <name> ):
+  Trail 1: trail1_b1d8fc867d.txt
+  Trail 2: trail2_e18e5eaac3.txt
+  Trail 3: trail3_5e23c4639f.txt
+
+In EVERY file along a trail:
+  1. The file is full of decoy flags. The real flag only falls out when you wrangle the data the way the file's HINT describes - usually by CHAINING several tools together. The steps get harder as you go.
+  2. To find the NEXT file in that trail, hash the flag you just found:
+        printf '%s' '<the flag>' | sha256sum | cut -c1-16
+     Append .txt; that is the next file's name. Find it with:
+        find . -name <result>.txt
+  If you extract a wrong (decoy) flag, the hash points nowhere - so get each flag right.
+
+  SAVE YOUR FLAGS as you go so you do not lose them, e.g.:
+        echo <flag> >> ~/flags.txt
+
+Submit the 5 flags of each trail, in order, in that trail's box.
+
+## Challenge 1:
+find . -name "trail1_*"
+* Gives the "trail" as an ouput
+
+grep '^TARGET: ' ./exilaywv/vttiibbf/ihfmeojv/btckyxyh/wiydcddk/xyyllrvd/xwxgwnfo/xzhrpciy/ftcrkfji/trail1_b1d8fc867d.txt | cut -d' ' -f2
+FLAG_0_ucgjgksqruiogpaa
+
+* '^TARGET: ' : Regular expression
