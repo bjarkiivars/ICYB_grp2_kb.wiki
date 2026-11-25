@@ -1,4 +1,4 @@
-# Week 1 - Virtualization
+# Virtualization
 
 ## What is Virtualization
 ”Virtualization is a series of technologies that allows dividing of physical computing resources into a series of virtual machines, operating systems, processes or containers.”
