@@ -108,7 +108,7 @@ For example:
 
 * **Preventative**: stop the attack happening, a firewall, a patch.
 * **Detective**: Notice it happening: an IDS, a log someone reads.
-** **Corrective**: recover afterwards.
+* **Corrective**: recover afterwards.
 
 ### Storing passwords
 
